@@ -1,0 +1,2613 @@
+
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+    .community-modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.85);
+        z-index: 9999;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+        overflow-y: auto;
+    }
+
+    .community-modal-overlay.active {
+        display: flex;
+    }
+
+    .community-modal {
+        max-width: 800px;
+        width: 100%;
+        background: #000000;
+        border-radius: 24px;
+        padding: 2rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        position: relative;
+    }
+    .community-modal-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .community-modal-logo-wrapper {
+        width: 120px;
+        height: 120px;
+        margin: 0 auto 1rem;
+    }
+
+    .community-modal-logo {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 0 10px rgba(139, 92, 246, 0.5));
+    }
+
+    .community-modal-title {
+        font-size: 2.5rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #8b5cf6, #ef4444);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 0.5rem;
+    }
+
+    .community-modal-subtitle {
+        color: #b0b0b0;
+        font-size: 1rem;
+        text-transform: uppercase;
+    }
+    .community-description {
+        text-align: center;
+        color: #d1d5db;
+        font-size: 1rem;
+        line-height: 1.6;
+        margin-bottom: 2rem;
+    }
+    .community-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .community-card {
+        background: linear-gradient(135deg, rgba(26, 26, 26, 0.9), rgba(10, 10, 10, 0.9));
+        border-radius: 16px;
+        padding: 1.5rem;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+    }
+
+    .community-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(139, 92, 246, 0.2);
+    }
+
+    .community-card-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .community-card-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        color: #fff;
+    }
+
+    .discord-icon {
+        background: linear-gradient(135deg, #5865F2, #404EED);
+    }
+
+    .donation-icon {
+        background: linear-gradient(135deg, #ef4444, #dc2626);
+    }
+
+    .community-card-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #fff;
+    }
+
+    .community-card-description {
+        font-size: 0.9rem;
+        color: #9ca3af;
+        line-height: 1.5;
+        margin-bottom: 1rem;
+    }
+
+    .community-card-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #fff;
+        background: #8b5cf6;
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: background 0.3s ease;
+    }
+
+    .community-card-link:hover {
+        background: #7c3aed;
+    }
+
+    .discord-card .community-card-link {
+        background: #5865F2;
+    }
+
+    .discord-card .community-card-link:hover {
+        background: #4752c4;
+    }
+
+    .donation-card .community-card-link {
+        background: #ef4444;
+    }
+
+    .donation-card .community-card-link:hover {
+        background: #dc2626;
+    }
+    .community-benefits {
+        background: rgba(139, 92, 246, 0.05);
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .community-benefits-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #8b5cf6;
+        margin-bottom: 1rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .community-benefits-list {
+        display: none;
+        grid-gap: 0.75rem;
+    }
+
+    .benefit-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        color: #e5e7eb;
+        font-size: 0.9rem;
+    }
+
+    .benefit-item i {
+        color: #8b5cf6;
+        font-size: 1.1rem;
+    }
+    .community-close-bottom {
+        display: block;
+        width: 100%;
+        padding: 1rem;
+        background: #ef4444;
+        color: #fff;
+        font-size: 1rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+    .community-close-bottom:hover {
+        background: #dc2626;
+    }
+    @media (max-width: 768px) {
+        .community-modal {
+            padding: 1.5rem;
+            border-radius: 16px;
+        }
+
+        .community-modal-logo-wrapper {
+            width: 100px;
+            height: 100px;
+        }
+
+        .community-modal-title {
+            font-size: 2rem;
+        }
+
+        .community-modal-subtitle {
+            font-size: 0.9rem;
+        }
+
+        .community-description {
+            font-size: 0.9rem;
+        }
+
+        .community-cards {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .community-card {
+            padding: 1.25rem;
+        }
+
+        .community-card-icon {
+            width: 45px;
+            height: 45px;
+            font-size: 1.6rem;
+        }
+
+        .community-card-title {
+            font-size: 1.2rem;
+        }
+
+        .community-card-description {
+            font-size: 0.85rem;
+        }
+
+        .community-card-link {
+            padding: 0.6rem 1.2rem;
+            font-size: 0.9rem;
+        }
+
+        .community-benefits {
+            padding: 1.25rem;
+        }
+
+        .community-benefits-title {
+            font-size: 1.1rem;
+        }
+
+        .benefit-item {
+            font-size: 0.85rem;
+        }
+
+        .community-close-bottom {
+            padding: 0.8rem;
+            font-size: 0.9rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .community-modal {
+            padding: 1rem;
+            border-radius: 12px;
+        }
+
+        .community-modal-logo-wrapper {
+            width: 80px;
+            height: 80px;
+        }
+
+        .community-modal-title {
+            font-size: 1.8rem;
+        }
+
+        .community-modal-subtitle {
+            font-size: 0.8rem;
+        }
+
+        .community-description {
+            font-size: 0.85rem;
+        }
+
+        .community-card {
+            padding: 1rem;
+        }
+
+        .community-card-icon {
+            width: 40px;
+            height: 40px;
+            font-size: 1.4rem;
+        }
+
+        .community-card-title {
+            font-size: 1.1rem;
+        }
+
+        .community-card-description {
+            font-size: 0.8rem;
+        }
+
+        .community-card-link {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        .community-benefits {
+            padding: 1rem;
+        }
+
+        .community-benefits-title {
+            font-size: 1rem;
+        }
+
+        .benefit-item {
+            font-size: 0.8rem;
+            gap: 0.5rem;
+        }
+
+        .benefit-item i {
+            font-size: 1rem;
+        }
+
+        .community-close-bottom {
+            padding: 0.7rem;
+            font-size: 0.85rem;
+        }
+    }
+</style>
+<div class="community-modal-overlay" id="communityModalOverlay">
+    <div class="community-modal">
+        <div class="community-modal-header">
+            <div class="community-modal-logo-wrapper">
+                <img src="https://crimsonzerohub.xyz/img/logo/eclipse.png" alt="Eclipse Lunar Logo" class="community-modal-logo">
+            </div>
+            <h2 class="community-modal-title">Junte-se à Comunidade</h2>
+            <p class="community-modal-subtitle">Eclipse Lunar</p>
+        </div>
+
+        <div class="community-modal-body">
+            <p class="community-description">
+                Conecte-se com milhares de estudantes, receba suporte exclusivo e ajude a manter o Eclipse Lunar sempre evoluindo!
+            </p>
+
+            <div class="community-cards">
+                <div class="community-card discord-card" onclick="window.open('https://discord.com/invite/zRXgHF9hrQ', '_blank')">
+                    <div class="community-card-header">
+                        <div class="community-card-icon discord-icon">
+                            <i class="fab fa-discord"></i>
+                        </div>
+                        <h3 class="community-card-title">Discord Community</h3>
+                    </div>
+                    <p class="community-card-description">
+                        Entre no servidor oficial! Suporte técnico 24/7 e atualizações em primeira mão.
+                    </p>
+                    <a href="https://discord.com/invite/zRXgHF9hrQ" target="_blank" class="community-card-link" onclick="event.stopPropagation()">
+                        <i class="fab fa-discord"></i> Entrar no Discord <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="community-card donation-card" onclick="window.open('https://pixgg.com/Crimsonstrauss', '_blank')">
+                    <div class="community-card-header">
+                        <div class="community-card-icon donation-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3 class="community-card-title">Apoie o Projeto</h3>
+                    </div>
+                    <p class="community-card-description">
+                        Contribua para manter a plataforma gratuita, rápida e em constante evolução. Sua doação faz a diferença!
+                    </p>
+                    <a href="https://pixgg.com/Crimsonstrauss" target="_blank" class="community-card-link" onclick="event.stopPropagation()">
+                        <i class="fas fa-heart"></i> Fazer Doação <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="community-benefits" id="communityBenefits">
+                <div class="community-benefits-title" id="benefitsToggle">
+                    <i class="fas fa-chevron-down"></i> Por que fazer parte?
+                </div>
+                <div class="community-benefits-list" id="benefitsList">
+                    <div class="benefit-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Suporte prioritário e resolução rápida de problemas</span>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Acesso antecipado a novas funcionalidades e ferramentas</span>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Dicas exclusivas e tutoriais. </span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="community-close-bottom" id="communityCloseBottom">Fechar</button>
+        </div>
+    </div>
+</div>
+<script>
+    (function() {
+        'use strict';
+
+        const shouldShow = false;
+        const overlay = document.getElementById('communityModalOverlay');
+        const benefitsToggle = document.getElementById('benefitsToggle');
+        const benefitsList = document.getElementById('benefitsList');
+        const closeBtn = document.getElementById('communityCloseBottom');
+        if (shouldShow && overlay) {
+            setTimeout(() => {
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }, 2000);
+        }
+        function closeModal() {
+            if (overlay) {
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+        if (benefitsToggle) {
+            benefitsToggle.addEventListener('click', () => {
+                if (benefitsList.style.display === 'grid') {
+                    benefitsList.style.display = 'none';
+                    benefitsToggle.querySelector('i').classList.remove('fa-chevron-up');
+                    benefitsToggle.querySelector('i').classList.add('fa-chevron-down');
+                } else {
+                    benefitsList.style.display = 'grid';
+                    benefitsToggle.querySelector('i').classList.remove('fa-chevron-down');
+                    benefitsToggle.querySelector('i').classList.add('fa-chevron-up');
+                }
+            });
+        }
+        if (closeBtn) {
+            closeBtn.addEventListener('click', closeModal);
+        }
+
+        if (overlay) {
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) {
+                    closeModal();
+                }
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && overlay.classList.contains('active')) {
+                    closeModal();
+                }
+            });
+        }
+    })();
+</script><style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    .hentai-notification-wrapper {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        z-index: 999999;
+        pointer-events: none;
+    }
+
+    .hentai-notify {
+        display: none;
+        width: 320px;
+        background: linear-gradient(135deg, #1a0000 0%, #4a0000 50%, #1a0000 100%);
+        border-radius: 12px;
+        padding: 16px;
+        box-shadow: 0 4px 20px rgba(220, 38, 38, 0.3), 0 0 0 1px rgba(220, 38, 38, 0.2);
+        animation: slideInLeft 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-family: 'Inter', sans-serif;
+        pointer-events: auto;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hentai-notify.active {
+        display: block;
+    }
+
+    .hentai-notify:hover {
+        transform: translateX(4px);
+        box-shadow: 0 6px 25px rgba(220, 38, 38, 0.4), 0 0 0 1px rgba(220, 38, 38, 0.3);
+    }
+
+    @keyframes slideInLeft {
+        from {
+            transform: translateX(-350px);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    .hentai-notify::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 4px;
+        height: 100%;
+        background: linear-gradient(180deg, #dc2626, #ef4444);
+    }
+
+    .hentai-notify-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 8px;
+    }
+
+    .hentai-notify-brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .hentai-notify-icon {
+        font-size: 20px;
+    }
+
+    .hentai-notify-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #ef4444;
+        letter-spacing: 0.3px;
+    }
+
+    .hentai-notify-badge {
+        background: rgba(220, 38, 38, 0.2);
+        color: #f87171;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 4px;
+        border: 1px solid rgba(220, 38, 38, 0.3);
+        letter-spacing: 0.5px;
+    }
+
+    .hentai-notify-content {
+        margin-bottom: 10px;
+    }
+
+    .hentai-notify-text {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.85);
+        line-height: 1.4;
+        margin-bottom: 6px;
+    }
+
+    .hentai-notify-url {
+        font-size: 12px;
+        color: #ef4444;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .hentai-notify-url i {
+        font-size: 10px;
+    }
+
+    .hentai-notify-close {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        background: rgba(0, 0, 0, 0.3);
+        color: rgba(255, 255, 255, 0.5);
+        border: none;
+        width: 20px;
+        height: 20px;
+        border-radius: 4px;
+        font-size: 12px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+        opacity: 0;
+    }
+
+    .hentai-notify:hover .hentai-notify-close {
+        opacity: 1;
+    }
+
+    .hentai-notify-close:hover {
+        background: rgba(0, 0, 0, 0.5);
+        color: #fff;
+    }
+
+    @media (max-width: 768px) {
+        .hentai-notification-wrapper {
+            top: 10px;
+            left: 10px;
+            right: 10px;
+        }
+
+        .hentai-notify {
+            width: 100%;
+            max-width: 340px;
+            padding: 14px;
+        }
+
+        .hentai-notify-icon {
+            font-size: 18px;
+        }
+
+        .hentai-notify-title {
+            font-size: 13px;
+        }
+
+        .hentai-notify-text {
+            font-size: 12px;
+        }
+
+        .hentai-notify-url {
+            font-size: 11px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .hentai-notify {
+            width: calc(100vw - 20px);
+            max-width: none;
+        }
+    }
+
+    @keyframes slideOutLeft {
+        from {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        to {
+            transform: translateX(-350px);
+            opacity: 0;
+        }
+    }
+</style>
+<div class="hentai-notification-wrapper">
+    <div class="hentai-notify" id="hentaiNotify">
+        <button class="hentai-notify-close" id="hentaiNotifyClose" onclick="event.stopPropagation()">
+            <i class="fas fa-times"></i>
+        </button>
+        
+        <div class="hentai-notify-header">
+            <div class="hentai-notify-brand">
+                <span class="hentai-notify-icon">🔞</span>
+                <span class="hentai-notify-title">Ilusion Hentai</span>
+            </div>
+            <span class="hentai-notify-badge">+18</span>
+        </div>
+        
+        <div class="hentai-notify-content">
+            <p class="hentai-notify-text">
+                Conteúdo exclusivo atualizado diariamente
+            </p>
+            <div class="hentai-notify-url">
+                <span>ilusionhentai.xyz</span>
+                <i class="fas fa-external-link-alt"></i>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    (function() {
+        'use strict';
+
+        const shouldShow = true;
+        const delayTime = 3000;
+        const notification = document.getElementById('hentaiNotify');
+        const closeBtn = document.getElementById('hentaiNotifyClose');
+
+        if (shouldShow && notification) {
+            setTimeout(() => {
+                notification.classList.add('active');
+            }, delayTime);
+        }
+
+        function closeNotification() {
+            if (notification) {
+                notification.style.animation = 'slideOutLeft 0.3s ease';
+                setTimeout(() => {
+                    notification.classList.remove('active');
+                    notification.style.animation = '';
+                }, 300);
+            }
+        }
+
+        if (notification) {
+            notification.addEventListener('click', () => {
+                window.open('https://ilusionhentai.xyz', '_blank');
+                closeNotification();
+            });
+        }
+
+        if (closeBtn) {
+            closeBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                closeNotification();
+            });
+        }
+
+        if (shouldShow) {
+            setTimeout(() => {
+                closeNotification();
+            }, 20000);
+        }
+    })();
+</script><!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cheats Redação SP – Automação de Textos | Eclipse Lunar</title>
+    <meta name="robots" content="index, follow">
+    <meta name="description" content="Cheats para Redação SP com automação de produções textuais e atividades da plataforma CMSP.">
+    <meta name="author" content="crimsonstrauss">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }    
+        :root {
+            --primary-purple: rgb(220, 20, 60); 
+            --dark-purple: #DC2626;            
+            --light-purple: rgb(243, 116, 116); 
+            --light-purple-bg: rgba(214, 16, 16, 0.1);
+            --background-dark: #000000;
+            --background-medium: #1a1a1a;
+            --background-light: #2d2d2d;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --gray-button: #404040;
+            --gray-button-hover: #525252;
+            --success-color: #10b981;
+            --warning-color: rgb(255, 1, 1);
+            --error-color: #ef4444;
+            --delete-color: #be123c;
+            --delete-color-hover: #9f1239;
+            --eclipse-bg-dark: #0a0a0a;
+            --eclipse-bg-medium: #1e1e1e;
+            --eclipse-text-secondary: #888888;
+            --eclipse-warning: rgb(255, 7, 7);
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--background-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(246, 92, 92, 0.1) 0%, transparent 50%),  /* Vermelho */
+                radial-gradient(circle at 80% 20%, rgba(45, 45, 45, 0.3) 0%, transparent 50%),
+                linear-gradient(135deg, #000000 0%, #0a0a0a 50%, #141414 100%);
+        }
+        .page-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        
+        .login-container {
+            width: 100%;
+            max-width: 380px;
+            padding: 2rem;
+            margin: 1rem;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .logo-text {
+            font-size: 2.5rem;
+            font-weight: 500;
+            background: linear-gradient(135deg, var(--primary-purple), var(--dark-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            color: var(--text-secondary);
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+        }
+        
+        .tagline {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--primary-purple);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+        
+        .form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .input-group {
+            position: relative;
+        }
+        
+        .input-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .input-wrapper {
+            position: relative;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .input-group input[type="password"] {
+            padding-right: 2.5rem;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary-purple);
+            box-shadow: 0 0 0 2px rgba(214, 16, 16, 0.2);
+        }
+        
+        .input-group input::placeholder {
+            color: var(--text-secondary);
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 0.25rem;
+            transition: color 0.2s ease;
+        }
+        
+        .password-toggle:hover {
+            color: var(--text-primary);
+        }
+        
+        .form-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn-accounts {
+            margin-bottom: 1.5rem;
+            background: var(--primary-purple);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-accounts:hover {
+            background: var(--light-purple);
+            border-color: var(--light-purple);
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-pending {
+            background: linear-gradient(135deg, rgb(10, 10, 10), #252525, var(--primary-purple));
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        
+        .btn-pending:hover:not(:disabled) {
+            background: linear-gradient(135deg, rgb(17, 17, 17), #252525, var(--dark-purple));
+            transform: translateY(-1px);
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        
+        .footer-links a:hover {
+            color: var(--text-primary);
+        }
+        
+        .copyright {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.5;
+            margin-bottom: 0.5rem;
+        }
+        
+        .developed-by {
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.4);
+            font-weight: 500;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        
+        .modal.show {
+            display: flex;
+        }
+        
+        #redacaoSelectionModal .modal-content {
+            position: relative;
+            background: linear-gradient(145deg, #1a1a1a, #3b1111);  /* Vermelho escuro */
+            border-radius: 16px;
+            width: 100%;
+            max-width: 800px;
+            max-height: 90vh;
+            border: 1px solid var(--primary-purple);
+            box-shadow: 0 20px 60px rgba(214, 16, 16, 0.3);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        #redacaoSelectionModal .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--primary-purple);
+            background: rgba(214, 16, 16, 0.05);
+        }
+        
+        #redacaoSelectionModal .modal-header h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+        }
+        
+        #redacaoSelectionModal .close-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            padding: 0.5rem;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        #redacaoSelectionModal .close-btn:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.1);
+        }
+        
+        #redacaoSelectionModal .modal-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+        
+        #redacaoSelectionModal .select-all {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: var(--light-purple-bg);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+        
+        #redacaoSelectionModal .select-all label {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+        
+        #redacaoSelectionModal .select-all input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary-purple);
+            cursor: pointer;
+        }
+        
+        #redacaoSelectionModal .redacao-items {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 2rem;
+            padding-right: 0.5rem;
+        }
+        
+        #redacaoSelectionModal .redacao-items::-webkit-scrollbar { width: 8px; }
+        #redacaoSelectionModal .redacao-items::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.1); border-radius: 4px; }
+        #redacaoSelectionModal .redacao-items::-webkit-scrollbar-thumb { background: var(--primary-purple); border-radius: 4px; }
+        #redacaoSelectionModal .redacao-items::-webkit-scrollbar-thumb:hover { background: var(--dark-purple); }
+        
+        #redacaoSelectionModal .redacao-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        #redacaoSelectionModal .redacao-item:hover {
+            background: rgba(214, 16, 16, 0.08);
+            border-color: var(--primary-purple);
+            transform: translateY(-1px);
+        }
+
+        #redacaoSelectionModal .redacao-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary-purple);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        
+        #redacaoSelectionModal .redacao-item label {
+            flex: 1;
+            cursor: pointer;
+            color: var(--text-primary);
+            font-weight: 400;
+            line-height: 1.4;
+            min-width: 0;
+        }
+        
+        #redacaoSelectionModal .modal-info-box {
+            background: var(--light-purple-bg);
+            border-left: 4px solid var(--primary-purple);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        #redacaoSelectionModal .modal-info-box i {
+            color: var(--primary-purple);
+            font-size: 1.2rem;
+        }
+
+        #redacaoSelectionModal .modal-info-box p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin: 0;
+        }
+        
+        #redacaoSelectionModal .modal-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        #redacaoSelectionModal .btn {
+            flex: 1;
+            min-width: 160px;
+        }
+
+        #redacaoSelectionModal .btn-primary {
+            background: var(--primary-purple);
+            color: white;
+        }
+        
+        #redacaoSelectionModal .btn-primary:hover:not(:disabled) {
+            background: var(--dark-purple);
+            transform: translateY(-2px);
+        }
+        
+        #redacaoSelectionModal .btn-secondary {
+            background: var(--gray-button);
+            color: white;
+        }
+        
+        #redacaoSelectionModal .btn-secondary:hover:not(:disabled) {
+            background: var(--gray-button-hover);
+            transform: translateY(-2px);
+        }
+
+         #accountsModal .modal-content {
+            position: relative;
+            background: linear-gradient(145deg, #1a1a1a, #3b1111);  /* Vermelho escuro */
+            padding: 2rem;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 1px solid var(--primary-purple);
+            box-shadow: 0 8px 32px 0 rgba(214, 16, 16, 0.2);
+        }
+        
+        #accountsModal .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--primary-purple);
+        }
+        
+        #accountsModal .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        #accountsModal .close {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+        
+        #accountsModal .close:hover {
+            color: var(--text-primary);
+            transform: scale(1.1);
+        }
+        
+        .account-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .account-list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: var(--light-purple-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .account-list-item-user {
+            font-weight: 500;
+        }
+
+        .account-list-item-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+        .btn-account-action {
+            padding: 0.4rem 0.8rem; border: none; border-radius: 6px; cursor: pointer;
+            font-weight: 500; transition: all 0.2s ease;
+        }
+        .btn-use { background: var(--primary-purple); color: white; }
+        .btn-use:hover { background: var(--dark-purple); }
+        .btn-delete { background: var(--delete-color); color: white; }
+        .btn-delete:hover { background: var(--delete-color-hover); }
+        
+        .notification-container {
+            position: fixed; top: 20px; right: 20px; z-index: 2000;
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        .notification {
+            padding: 1rem 1.5rem; border-radius: 8px; color: white; font-weight: 500;
+            transform: translateX(120%); opacity: 0;
+            transition: all 0.4s cubic-bezier(0.215, 0.610, 0.355, 1);
+            max-width: 320px; box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            display: flex; align-items: center; gap: 1rem;
+        }
+        .notification.show { transform: translateX(0); opacity: 1; }
+        .notification-content { flex-grow: 1; }
+        .notification i { font-size: 1.5rem; }
+
+        .notification.success { 
+            background: linear-gradient(135deg, #2e0d0d, #451b1b);  /* Vermelho escuro */
+            border: 1px solid rgba(214, 16, 16, 0.4);
+        }
+        .notification.error { 
+            background: linear-gradient(135deg, #381515, #521f1f);  /* Vermelho escuro */
+            border: 1px solid rgba(214, 16, 16, 0.5);
+        }
+        .notification.info { 
+            background: linear-gradient(135deg, #1a0a0a, #331515);  /* Vermelho escuro */
+            border: 1px solid rgba(243, 116, 116, 0.3);
+        }
+
+        .notification:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+        }
+        
+        .vertical-ad-container {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 300px;
+            z-index: 999;
+            display: none;
+        }
+        
+        .vertical-ad-left {
+            left: 20px;
+        }
+
+        .vertical-ad-right {
+            right: 20px;
+        }
+
+        @media (min-width: 1500px) {
+        }
+        
+        .ad-container {
+            text-align: center;
+            margin: 1rem 0;
+        }
+
+        .ad-container ins {
+            margin: 0 auto;
+            display: block;
+        }
+
+        #redacaoSelectionModal .vertical-ad-container {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 300px;
+            z-index: 1001;
+            display: none;
+        }
+
+        #redacaoSelectionModal .vertical-ad-left {
+            left: -320px;
+        }
+
+        #redacaoSelectionModal .vertical-ad-right {
+            right: -320px;
+        }
+
+        @media (min-width: 1500px) {
+            #redacaoSelectionModal .vertical-ad-container.show {
+                display: block;
+            }
+        }
+
+        @media (max-width: 1499px) {
+            #redacaoSelectionModal .vertical-ad-container {
+                display: none !important;
+            }
+        }
+
+        #redacaoSelectionModal .modal-actions {
+            position: relative;
+            z-index: 10;
+        }
+
+        .loading-modal {
+            display: none;
+            position: fixed;
+            z-index: 1500;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .loading-modal.show {
+            display: flex;
+        }
+
+        .loading-content {
+            background: linear-gradient(145deg, #1a1a1a, #3b1111);  /* Vermelho escuro */
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid var(--primary-purple);
+            box-shadow: 0 20px 60px rgba(214, 16, 16, 0.3);
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .loading-content h3 {
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .loading-spinner {
+            border: 4px solid var(--border-color);
+            border-top: 4px solid var(--primary-purple);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-content p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            #redacaoSelectionModal .modal-content { max-width: 95%; margin: 0.5rem; max-height: 95vh; }
+            #redacaoSelectionModal .modal-header { padding: 1rem 1.5rem; }
+            #redacaoSelectionModal .modal-header h2 { font-size: 1.3rem; }
+            #redacaoSelectionModal .modal-body { padding: 1.5rem; }
+            #redacaoSelectionModal .redacao-items { max-height: 450px; }
+            #redacaoSelectionModal .redacao-item { flex-direction: column; align-items: flex-start; gap: 0.75rem; padding: 1rem 0.75rem; }
+            #redacaoSelectionModal .redacao-item-top { display: flex; align-items: center; gap: 0.75rem; width: 100%; }
+            #redacaoSelectionModal .redacao-item label { font-size: 0.95rem; }
+            #redacaoSelectionModal .time-inputs { grid-template-columns: 1fr; }
+            #redacaoSelectionModal .modal-actions { flex-direction: column; }
+            #redacaoSelectionModal .btn { min-width: auto; }
+        }
+        @media (max-width: 480px) {
+            .login-container { padding: 1.5rem; }
+            .logo-text { font-size: 2rem; }
+            #redacaoSelectionModal .modal-content { border-radius: 12px; }
+            #redacaoSelectionModal .modal-header, #redacaoSelectionModal .modal-body, #redacaoSelectionModal .time-settings { padding: 1rem; }
+            #redacaoSelectionModal .redacao-item { padding: 0.75rem; }
+        }
+        @media (max-width: 768px) {
+        .account-list-item {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+        
+        .account-list-item-actions {
+            align-self: stretch;
+            justify-content: space-between;
+        }
+        
+        .btn-account-action {
+            flex: 1;
+            text-align: center;
+        }
+        }
+        .ad-container {
+            width: 100%;
+            max-width: 100%;
+            margin: 10px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .ad-container iframe,
+        .ad-container ins {
+            max-width: 100% !important;
+            width: 100% !important;
+            height: auto !important;
+            display: block;
+        }
+
+        .ad-top {
+            margin-bottom: 10px;
+        }
+
+        .ad-middle {
+            margin: 15px 0;
+        }
+
+        .ad-footer {
+            margin-top: 15px;
+        }
+
+        .ad-side {
+            position: sticky;
+            top: 15px;
+            max-width: 300px;
+        }
+
+        .page-layout {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            width: 100%;
+        }
+
+        .left-ads,
+        .right-ads {
+            width: 300px;
+            display: none;
+        }
+
+        @media (min-width: 1100px) {
+            .left-ads,
+            .right-ads {
+                display: flex;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .left-ads,
+            .right-ads {
+                display: none;
+            }
+
+            .ad-container {
+                margin: 10px 0;
+            }
+
+            .ad-container iframe {
+                max-height: 120px;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .ad-container {
+                margin: 6px 0 !important;
+            }
+
+            .ad-top,
+            .ad-middle {
+                margin-bottom: 6px !important;
+            }
+
+            .ad-footer {
+                margin-top: 10px !important;
+            }
+
+            .ad-container iframe {
+                height: 90px !important;
+                max-height: 90px !important;
+            }
+
+            .form {
+                gap: 0.6rem !important;
+            }
+
+            .form > button,
+            .form .btn {
+                margin-top: 4px !important;
+            }
+        }
+
+    </style>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css" rel="stylesheet"/>
+<body>
+<div class="page-wrapper">
+    <div class="login-container">
+        <div class="header">
+            <div class="logo-section">
+                <h1 class="logo-text">Eclipse Lunar</h1>
+            </div>
+            <p class="subtitle">Sua plataforma do Futuro.</p>
+            <p class="tagline">Redações SP</p>
+        </div>
+
+        <form class="form" id="loginForm">
+            <button type="button" class="btn btn-accounts" id="btnShowAccounts">
+                <i class="fas fa-users"></i> Contas Salvas
+            </button>
+            <div class="ad-container ad-top">
+                <script>
+                    atOptions = {
+                        'key' : '6305e7dc764a1ca01979effcf28a7284',
+                        'format' : 'iframe',
+                        'height' : 60,
+                        'width' : 468,
+                        'params' : {}
+                    };
+                    </script>
+                <script src="https://percussivetakelaunch.com/6305e7dc764a1ca01979effcf28a7284/invoke.js"></script>
+            </div>
+            <div class="input-group">
+                <label for="username">Usuário:</label>
+                <input type="text" id="username" name="username" placeholder="Ex. 123456789xsp" autocomplete="username" required>
+            </div>
+            
+            <div class="input-group">
+                <label for="password">Senha:</label>
+                <div class="input-wrapper">
+                    <input type="password" id="password" name="password" placeholder="Sua senha de acesso" autocomplete="current-password" required>
+                    <button type="button" class="password-toggle"><i class="fas fa-eye"></i></button>
+                </div>
+            </div>
+            
+            
+            <div class="ad-container ad-top">
+                <script>
+                    atOptions = {
+                        'key' : '6305e7dc764a1ca01979effcf28a7284',
+                        'format' : 'iframe',
+                        'height' : 60,
+                        'width' : 468,
+                        'params' : {}
+                    };
+                    </script>
+                 <script src="https://percussivetakelaunch.com/6305e7dc764a1ca01979effcf28a7284/invoke.js"></script>
+                
+            </div>
+            
+            <div class="form-buttons">
+                <button type="button" class="btn btn-pending" id="btnPending">
+                    <i class="fas fa-clock"></i> Redação Pendente
+                </button>
+            </div>
+        </form>
+        
+        <div class="footer">
+            <div class="footer-links">
+                <a href="https://discord.gg/zRXgHF9hrQ" target="_blank"><i class="fab fa-discord"></i> Discord</a>
+                <a href="https://pixgg.com/Crimsonstrauss" target="_blank"><i class="fas fa-heart"></i> Doações</a>
+            </div>
+
+            <p class="copyright">Eclipse Lunar © 2025. Todos os Direitos Reservados.</p>
+            <p class="developed-by">Developed by Eclipse Lunar</p>
+        </div>
+    </div>
+
+    <div id="accountsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Contas Salvas</h2>
+                <button class="close" id="closeAccountsModal">&times;</button>
+            </div>
+            <div id="accountListContainer" class="account-list"></div>
+        </div>
+    </div>
+
+    <div id="redacaoSelectionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="redacaoSelectionModalTitle">Selecionar Redações</h2>
+                <button class="close-btn" id="closeRedacaoModal">×</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="select-all">
+                    <label>
+                        <input type="checkbox" id="selectAllRedacoesCheckbox"> 
+                        Selecionar Todas as Redações
+                    </label>
+                </div>
+                
+                <div class="redacao-items" id="redacaoListContainer">
+                </div>
+
+                <div class="modal-info-box">
+                    <i class="fas fa-lightbulb"></i>
+                    <p><strong>Dica Rápida:</strong> Se desejar que as respostas soem mais naturais, mantenha a pontuação entre 70% e 90%. Nesse intervalo, podem ocorrer alguns erros intencionais para simular o comportamento humano.</p>
+                </div>
+                <div class="ad-container ad-top">
+                    <script>
+                        atOptions = {
+                            'key' : '6305e7dc764a1ca01979effcf28a7284',
+                            'format' : 'iframe',
+                            'height' : 60,
+                            'width' : 468,
+                            'params' : {}
+                        };
+                        </script>
+                     <script src="https://percussivetakelaunch.com/6305e7dc764a1ca01979effcf28a7284/invoke.js"></script>
+                </div>
+                <div class="modal-actions">
+                     <button class="btn btn-primary" id="startSelectedRedacoesDraftBtn">
+                        <i class="fas fa-edit"></i> Salvar como Rascunho
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+                
+    <div id="loadingModalCriando" class="loading-modal">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h3>Criando e Humanizando Redação</h3>
+            <p>Aguarde enquanto a IA gera e humaniza o texto...</p>
+            <div class="ad-container ad-top">
+               <script>
+                    atOptions = {
+                        'key' : '6305e7dc764a1ca01979effcf28a7284',
+                        'format' : 'iframe',
+                        'height' : 60,
+                        'width' : 468,
+                        'params' : {}
+                    };
+                    </script>
+                <script src="https://percussivetakelaunch.com/6305e7dc764a1ca01979effcf28a7284/invoke.js"></script>
+            </div>
+        </div>
+    </div>
+
+    <div id="loadingModalEnviando" class="loading-modal">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h3>Enviando Redação como Rascunho</h3>
+            <p>Finalizando e salvando...</p>
+        </div>
+    </div>
+    
+    <div id="notification-container" class="notification-container"></div>
+
+    <script>
+        const config = {
+            API_BASE_URL: 'https://edusp.crimsonzerohub.xyz',
+            IA_BASE_URL: 'https://aether.crimsonzerohub.xyz', 
+            USER_AGENT: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36",
+            RESPONE_URL: 'https://scribe.crimsonzerohub.xyz'
+        };
+
+        let currentFetchedRedacoes = [];
+        let currentRedacaoFilterType = '';
+        let trava = false;
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const passwordToggle = document.querySelector('.password-toggle');
+        const btnPending = document.getElementById('btnPending');
+        const btnShowAccounts = document.getElementById('btnShowAccounts');
+        const accountsModal = document.getElementById('accountsModal');
+        const closeAccountsModal = document.getElementById('closeAccountsModal');
+        const redacaoSelectionModal = document.getElementById('redacaoSelectionModal');
+        const closeRedacaoModal = document.getElementById('closeRedacaoModal');
+        const selectAllRedacoesCheckbox = document.getElementById('selectAllRedacoesCheckbox');
+        const startSelectedRedacoesDraftBtn = document.getElementById('startSelectedRedacoesDraftBtn');
+        const redacaoListContainer = document.getElementById('redacaoListContainer');
+        const redacaoSelectionModalTitle = document.getElementById('redacaoSelectionModalTitle');
+        const notificationContainer = document.getElementById('notification-container');
+        const loadingModalCriando = document.getElementById('loadingModalCriando');
+        const loadingModalEnviando = document.getElementById('loadingModalEnviando');
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeEventListeners();
+            log('Sistema inicializado - Turnstile removido');
+            console.warn('AVISO: As senhas são salvas localmente no seu navegador. Evite usar em computadores compartilhados.');
+        });
+
+        function initializeEventListeners() {
+            passwordToggle.addEventListener('click', togglePassword);
+            btnPending.addEventListener('click', () => handleRedacaoSearch('pending'));
+            
+            btnShowAccounts.addEventListener('click', openAccountsModal);
+            closeAccountsModal.addEventListener('click', () => accountsModal.style.display = 'none');
+            accountsModal.addEventListener('click', (e) => { if (e.target === accountsModal) accountsModal.style.display = 'none'; });
+
+            closeRedacaoModal.addEventListener('click', closeRedacaoSelectionModal);
+            redacaoSelectionModal.addEventListener('click', (e) => { 
+                if (e.target === redacaoSelectionModal) closeRedacaoSelectionModal(); 
+            });
+            
+            selectAllRedacoesCheckbox.addEventListener('change', toggleSelectAllRedacoes);
+            startSelectedRedacoesDraftBtn.addEventListener('click', () => handleStartSelectedRedacoes(true));
+
+            document.getElementById('loginForm').addEventListener('submit', (e) => e.preventDefault());
+        }
+
+        function togglePassword() {
+            const type = passwordInput.type === 'password' ? 'text' : 'password';
+            passwordInput.type = type;
+            const icon = passwordToggle.querySelector('i');
+            icon.classList.toggle('fa-eye');
+            icon.classList.toggle('fa-eye-slash');
+        }
+
+        function Atividade(title, message, type = 'info') {
+            showNotification(title, message, type);
+            log(`${title}: ${message}`);
+        }
+
+        function showNotification(title, message, type = 'info') {
+            const icons = { info: 'fa-info-circle', success: 'fa-check-circle', error: 'fa-times-circle' };
+            const iconClass = icons[type] || 'fa-info-circle';
+
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `<i class="fas ${iconClass}"></i><div class="notification-content"><strong>${title}</strong><br>${message}</div>`;
+            
+            notificationContainer.appendChild(notification);
+            
+            setTimeout(() => notification.classList.add('show'), 10);
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+                notification.addEventListener('transitionend', () => notification.remove(), { once: true });
+            }, 900);
+        }
+
+        function showLoadingModal(modalId, show = true) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                if (show) {
+                    modal.classList.add('show');
+                } else {
+                    modal.classList.remove('show');
+                }
+            }
+        }
+
+        function getSavedAccounts() { return JSON.parse(localStorage.getItem('eclipse_lunar_accounts')) || {}; }
+        function saveAccount(ra, password, token, nick) {
+            const accounts = getSavedAccounts();
+            accounts[ra] = { password, token, nick, savedAt: new Date().toISOString() };
+            localStorage.setItem('eclipse_lunar_accounts', JSON.stringify(accounts));
+        }
+        function deleteAccount(ra) {
+            const accounts = getSavedAccounts();
+            delete accounts[ra];
+            localStorage.setItem('eclipse_lunar_accounts', JSON.stringify(accounts));
+        }
+
+        function openAccountsModal() {
+            const accounts = getSavedAccounts();
+            const container = document.getElementById('accountListContainer');
+            container.innerHTML = ''; 
+
+            if (Object.keys(accounts).length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: var(--text-secondary);">Nenhuma conta salva.</p>';
+            } else {
+                for (const ra in accounts) {
+                    const item = document.createElement('div');
+                    item.className = 'account-list-item';
+                    item.innerHTML = `
+                        <span class="account-list-item-user">${ra}</span>
+                        <div class="account-list-item-actions">
+                            <button class="btn-account-action btn-use" data-ra="${ra}">Usar</button>
+                            <button class="btn-account-action btn-delete" data-ra="${ra}">Excluir</button>
+                        </div>`;
+                    container.appendChild(item);
+                }
+            }
+            accountsModal.style.display = 'flex';
+
+            container.querySelectorAll('.btn-use').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const ra = e.target.dataset.ra;
+                    const account = accounts[ra];
+                    if (account) {
+                        usernameInput.value = ra;
+                        passwordInput.value = account.password;
+                        accountsModal.style.display = 'none';
+                        showNotification('Conta Carregada', `Dados de ${ra} preenchidos.`, 'success');
+                    }
+                });
+            });
+            container.querySelectorAll('.btn-delete').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const ra = e.target.dataset.ra;
+                    deleteAccount(ra);
+                    showNotification('Conta Removida', `A conta ${ra} foi excluída.`, 'info');
+                    openAccountsModal();
+                });
+            });
+        }
+
+        function closeRedacaoSelectionModal() {
+            redacaoSelectionModal.classList.remove('show');
+            currentFetchedRedacoes = [];
+        }
+
+        function toggleSelectAllRedacoes() {
+            const checkboxes = redacaoListContainer.querySelectorAll('.redacao-item input[type="checkbox"]:not(:disabled)');
+            checkboxes.forEach(checkbox => checkbox.checked = selectAllRedacoesCheckbox.checked);
+            updateSelectAllCheckboxState();
+        }
+
+        async function handleRedacaoSearch(redacaoFilter) {
+            if (trava || btnPending.disabled) {
+                showNotification('Aguarde', 'Operação em andamento ou em resfriamento.', 'info');
+                return;
+            }
+
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value.trim();
+            if (!username) {
+                showNotification('Erro', 'Por favor, preencha o campo de usuário.', 'error');
+                return;
+            }
+
+            trava = true;
+            currentRedacaoFilterType = redacaoFilter;
+            btnPending.disabled = true;
+
+            try {
+                const accounts = getSavedAccounts();
+                const savedAccount = accounts[username];
+                
+                let tokenToUse = savedAccount ? savedAccount.token : null;
+                
+                if (!tokenToUse || password) {
+                    Atividade('Verificando sessão', 'Validando token atual...');
+
+                    if (tokenToUse) {
+                        try {
+                            await makeRequest(
+                                `${config.API_BASE_URL}/room/user?list_all=true&with_cards=true`,
+                                'GET',
+                                { ...getDefaultHeaders(), 'x-api-key': tokenToUse }
+                            );
+                            Atividade('Token válido', 'Sessão ativa encontrada.', 'success');
+                        } catch (testError) {
+                            Atividade('Token expirado', 'Renovando sessão...', 'info');
+                            tokenToUse = await forceTokenRefresh();
+                            if (!tokenToUse && savedAccount && savedAccount.password) {
+                                await loginAndFetchRedacoes(redacaoFilter, username, savedAccount.password);
+                                return;
+                            }
+                        }
+                    } else if (password) {
+                        await loginAndFetchRedacoes(redacaoFilter, username, password);
+                        return;
+                    }
+                }
+                
+                if (tokenToUse) {
+                    const updatedAccounts = getSavedAccounts();
+                    const updatedAccount = updatedAccounts[username];
+                    await fetchUserRooms(updatedAccount.token, redacaoFilter, updatedAccount.nick);
+                } else {
+                    showNotification('Erro', 'Não foi possível obter token válido.', 'error');
+                }
+                
+            } catch (error) {
+                console.error('Erro no fluxo de busca de redações:', error);
+                showNotification('Erro', 'Falha ao buscar redações. ' + error.message, 'error');
+            } finally {
+                trava = false;
+                setTimeout(() => {
+                    btnPending.disabled = false;
+                }, 2500);
+            }
+        }
+        async function handleStartSelectedRedacoes(isDraft) {
+            const selectedRedacoes = getSelectedRedacoes();
+            if (selectedRedacoes.length === 0) {
+                showNotification('Atenção', 'Nenhuma redação selecionada.', 'info');
+                return;
+            }
+            
+            closeRedacaoSelectionModal();
+            await sendRedacoesToCatalyst(selectedRedacoes, isDraft);
+        }
+
+        function getSelectedRedacoes() {
+             const selectedItems = [];
+             redacaoListContainer.querySelectorAll('.redacao-item').forEach(item => {
+                const checkbox = item.querySelector('input[type="checkbox"]');
+                if (checkbox.checked) {
+                    const redacaoId = parseInt(checkbox.value);
+                    const originalRedacao = currentFetchedRedacoes.find(t => t.id === redacaoId);
+                    if (originalRedacao) {
+                        selectedItems.push(originalRedacao);
+                    }
+                }
+             });
+            return selectedItems;
+        }
+
+        async function loginAndFetchRedacoes(redacaoFilter, ra, senha) {
+            const loginData = { realm: "edusp", platform: "webclient", id: ra, password: senha };
+            const headers = {
+                'Accept': 'application/json', 'x-api-realm': 'edusp', 'x-api-platform': 'webclient',
+                'User-Agent': config.USER_AGENT, 'Content-Type': 'application/json', 'Referer': 'https://desempenhosmed.com/',
+                'Origin': 'https://desempenhosmed.com'
+            };
+
+            try {
+                Atividade('Autenticação', 'Realizando login...');
+                const data = await makeRequest(`${config.API_BASE_URL}/registration/edusp`, 'POST', headers, loginData);
+                saveAccount(ra, senha, data.auth_token, data.nick);
+                await fetchUserRooms(data.auth_token, redacaoFilter, data.nick);
+            } catch (error) {
+                Atividade('Erro de Login', 'Credenciais inválidas. Verifique seu usuário e senha.', 'error');
+                throw error;
+            }
+        }
+
+        async function fetchUserRooms(token, redacaoFilter, userNick) {
+            try {
+                Atividade('Processamento', 'Buscando redações...');
+                
+                const username = usernameInput.value.trim();
+                const accounts = getSavedAccounts();
+                const currentAccount = accounts[username];
+                const currentToken = currentAccount ? currentAccount.token : token;
+                
+                if (currentToken !== token) {
+                    console.log('Token atualizado detectado, usando novo token:', currentToken.substring(0, 20) + '...');
+                }
+                
+                const data = await makeRequest(
+                    `${config.API_BASE_URL}/room/user?list_all=true&with_cards=true`,
+                    'GET', 
+                    { ...getDefaultHeaders(), 'x-api-key': currentToken }
+                );
+
+                if (data.rooms && data.rooms.length > 0) {
+                    let uniqueTargets = new Set();
+                    let roomIdToNameMap = new Map();
+                    let firstRoomName = data.rooms[0].name;
+
+                    data.rooms.forEach(room => {
+                        uniqueTargets.add(room.name);
+                        roomIdToNameMap.set(room.id.toString(), room.name);
+
+                        if (userNick) {
+                            uniqueTargets.add(`${room.name}:${userNick}`);
+                        }
+                    });
+
+                    const roomUserJsonString = JSON.stringify(data);
+                    const idMatches = roomUserJsonString.match(/"id"\s*:\s*(\d+)(?!\d)/g) || [];
+                    idMatches.forEach(m => {
+                        const id = m.match(/\d+/)[0];
+                        if (id && !roomIdToNameMap.has(id) && !uniqueTargets.has(id)) {
+                            uniqueTargets.add(id);
+                        }
+                    });
+
+                    const targetsArray = Array.from(uniqueTargets);
+                    let allFetchedRedacoes = await fetchRedacoes(currentToken, targetsArray, redacaoFilter);
+
+                    if (allFetchedRedacoes.length > 0) {
+                        currentFetchedRedacoes = allFetchedRedacoes.map(redacao => {
+                            let effectiveRoomForExecution = null;
+
+                            if (redacao.room_info && redacao.room_info.name) {
+                                effectiveRoomForExecution = redacao.room_info.name;
+                            } else {
+                                const pubTarget = redacao.publication_target;
+                                if (roomIdToNameMap.has(pubTarget)) {
+                                    effectiveRoomForExecution = roomIdToNameMap.get(pubTarget);
+                                } else if (typeof pubTarget === 'string' && pubTarget.includes(':')) {
+                                    effectiveRoomForExecution = pubTarget.split(':')[0];
+                                } else if (typeof pubTarget === 'string' && pubTarget.startsWith('r')) {
+                                    effectiveRoomForExecution = pubTarget;
+                                }
+                            }
+
+                            if (!effectiveRoomForExecution || !effectiveRoomForExecution.startsWith('r')) {
+                                effectiveRoomForExecution = firstRoomName;
+                            }
+
+                            return { 
+                                ...redacao,
+                                token: currentToken,
+                                room: effectiveRoomForExecution,
+                                type: redacaoFilter
+                            };
+                        });
+                        displayRedacoesInSelectionModal(currentFetchedRedacoes, redacaoFilter);
+                        Atividade('Processamento', `Identificadas ${currentFetchedRedacoes.length} redações para seleção.`);
+                    } else {
+                        Atividade('Info', 'Nenhuma redação encontrada para o filtro selecionado.');
+                        showNotification('Nenhuma Redação', 'Não foram encontradas redações para o filtro selecionado.', 'info');
+                    }
+                } else {
+                    Atividade('Info', 'Nenhuma sala encontrada.');
+                    showNotification('Nenhuma Sala', 'Nenhuma sala encontrada para o usuário.', 'info');
+                }
+            } catch (error) {
+                Atividade('Erro', 'Erro ao buscar salas do usuário.');
+                showNotification('Erro', 'Erro ao buscar salas do usuário.', 'error');
+                throw error;
+            }
+        }
+
+        async function fetchRedacoes(token, targetPublications, redacaoFilter = 'all') {
+            const username = usernameInput.value.trim();
+            const accounts = getSavedAccounts();
+            const currentAccount = accounts[username];
+            
+            const currentToken = currentAccount ? currentAccount.token : token;
+            
+            const params = {
+                limit: 100,
+                offset: 0,
+                is_exam: false,
+                with_answer: true,
+                is_essay: true,
+                with_apply_moment: true,
+                expired_only: false,
+                filter_expired: true
+            };
+
+            const statusParams = `answer_statuses=${encodeURIComponent('pending')}&answer_statuses=${encodeURIComponent('draft')}`;
+            const targetParams = targetPublications.map(target => `publication_target=${encodeURIComponent(target)}`).join('&');
+            const url = `${config.API_BASE_URL}/tms/task/todo?${Object.entries(params).map(([key, value]) => `${key}=${value}`).join('&')}&${targetParams}&${statusParams}`;
+
+            const headers = { ...getDefaultHeaders(), 'x-api-key': currentToken };
+            
+            try {
+                const data = await makeRequest(url, 'GET', headers);
+                let filteredData = data;
+                let redacoesFound = filteredData.map(redacao => ({ ...redacao,
+                    token: currentToken, 
+                    room: redacao.publication_target,
+                    type: redacaoFilter
+                }));
+                return redacoesFound;
+            } catch (error) {
+                console.error('Erro em fetchRedacoes:', error);
+                return [];
+            }
+        }
+
+        function displayRedacoesInSelectionModal(redacoes, filterType) {
+            redacaoListContainer.innerHTML = '';
+            updateSelectAllCheckboxState();
+
+            if (redacoes.length === 0) {
+                redacaoListContainer.innerHTML = '<p style="text-align: center; color: var(--eclipse-text-secondary); padding: 20px;">Nenhuma redação encontrada.</p>';
+                [selectAllRedacoesCheckbox, startSelectedRedacoesDraftBtn].forEach(el => el.disabled = true);
+            } else {
+                redacoes.forEach(redacao => {
+                    let statusText = filterType === 'pending' ? (redacao.answer_status === 'draft' ? '(Rascunho)' : '(Pendente)') : '';
+                    const listItem = document.createElement('div');
+                    listItem.className = `redacao-item`;
+                    listItem.innerHTML = `
+                        <div class="redacao-item-top">
+                            <input type="checkbox" value="${redacao.id}" id="redacao-${redacao.id}">
+                            <label for="redacao-${redacao.id}">${redacao.title}
+                                <span style="color: var(--eclipse-text-secondary); font-size: 0.85em; margin-left: 5px;">${statusText}</span>
+                            </label>
+                        </div>
+                    `;
+                    redacaoListContainer.appendChild(listItem);
+                    
+                    const checkbox = listItem.querySelector('input[type="checkbox"]');
+                    listItem.addEventListener('click', (e) => {
+                        if (e.target !== checkbox && !checkbox.disabled) {
+                             checkbox.checked = !checkbox.checked;
+                             updateSelectAllCheckboxState();
+                        }
+                    });
+                    checkbox.addEventListener('change', updateSelectAllCheckboxState);
+                });
+                [selectAllRedacoesCheckbox, startSelectedRedacoesDraftBtn].forEach(el => el.disabled = false);
+            }
+
+            redacaoSelectionModalTitle.textContent = 'Redações Pendentes';
+            redacaoSelectionModal.classList.add('show');
+        }
+                
+        function updateSelectAllCheckboxState() {
+             const checkboxes = redacaoListContainer.querySelectorAll('.redacao-item input[type="checkbox"]:not(:disabled)');
+             if (checkboxes.length === 0) {
+                 selectAllRedacoesCheckbox.checked = false;
+                 selectAllRedacoesCheckbox.indeterminate = false;
+                 return;
+             }
+             const checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
+             selectAllRedacoesCheckbox.checked = checkedCount === checkboxes.length;
+             selectAllRedacoesCheckbox.indeterminate = checkedCount > 0 && checkedCount < checkboxes.length;
+        }
+
+        function getDefaultHeaders() {
+            return {
+                'Content-Type': 'application/json', 'Accept': 'application/json', 'x-api-realm': 'edusp',
+                'x-api-platform': 'webclient', 'User-Agent': config.USER_AGENT
+            };
+        }   
+        async function forceTokenRefresh() {
+            const username = usernameInput.value.trim();
+            if (!username) {
+                showNotification('Erro', 'Nenhum usuário informado para renovar token', 'error');
+                return null;
+            }
+            
+            const accounts = getSavedAccounts();
+            const savedAccount = accounts[username];
+            
+            if (!savedAccount || !savedAccount.password) {
+                showNotification('Erro', 'Senha não encontrada para renovar token', 'error');
+                return null;
+            }
+            
+            try {
+                Atividade('Renovação Forçada', 'Renovando token manualmente...', 'info');
+                
+                const loginResponse = await fetch(`${config.API_BASE_URL}/registration/edusp`, {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'x-api-realm': 'edusp',
+                        'x-api-platform': 'webclient',
+                        'User-Agent': config.USER_AGENT,
+                        'Content-Type': 'application/json',
+                        'Referer': 'https://desempenhosmed.com/',
+                        'Origin': 'https://desempenhosmed.com'
+                    },
+                    body: JSON.stringify({
+                        realm: "edusp",
+                        platform: "webclient",
+                        id: username,
+                        password: savedAccount.password
+                    })
+                });
+                
+                if (!loginResponse.ok) {
+                    throw new Error(`HTTP ${loginResponse.status}`);
+                }
+                
+                const loginData = await loginResponse.json();
+                
+                if (!loginData?.auth_token) {
+                    throw new Error("Token não recebido na resposta");
+                }
+
+                saveAccount(username, savedAccount.password, loginData.auth_token, loginData.nick || savedAccount.nick);
+                
+                Atividade('Sucesso', 'Token renovado com sucesso!', 'success');
+                showNotification('Token Renovado', 'A sessão foi renovada automaticamente.', 'success');
+                
+                return loginData.auth_token;
+                
+            } catch (error) {
+                console.error('Erro ao forçar renovação:', error);
+                Atividade('Erro', `Falha ao renovar token: ${error.message}`, 'error');
+                showNotification('Erro', 'Não foi possível renovar a sessão. Faça login novamente.', 'error');
+                return null;
+            }
+        }
+
+        async function makeRequest(url, method = 'GET', headers = {}, body = null) {
+            const makeFetch = async (url, method, headers, body) => {
+                const options = { method, headers };
+                if (body) {
+                    options.body = JSON.stringify(body);
+                }
+                return await fetch(url, options);
+            };
+
+            let response = await makeFetch(url, method, headers, body);
+            if (response.status === 403 || response.status === 401) {
+                console.log(`Token expirou (${response.status}), renovando...`);
+                
+                const username = usernameInput.value.trim();
+                const accounts = getSavedAccounts();
+                const savedAccount = accounts[username];
+                
+                if (!savedAccount || !savedAccount.password) {
+                    throw new Error(`${response.status} - Token expirado e não há senha salva para renovar.`);
+                }
+
+                try {
+                    Atividade('Renovando Sessão', 'Token expirado, fazendo novo login...', 'info');
+                    
+                    const loginResponse = await fetch(`${config.API_BASE_URL}/registration/edusp`, {
+                        method: 'POST',
+                        headers: {
+                            'Accept': 'application/json',
+                            'x-api-realm': 'edusp',
+                            'x-api-platform': 'webclient',
+                            'User-Agent': config.USER_AGENT,
+                            'Content-Type': 'application/json',
+                            'Referer': 'https://desempenhosmed.com/',
+                            'Origin': 'https://desempenhosmed.com'
+                        },
+                        body: JSON.stringify({
+                            realm: "edusp",
+                            platform: "webclient",
+                            id: username,
+                            password: savedAccount.password
+                        })
+                    });
+                    
+                    if (!loginResponse.ok) {
+                        throw new Error(`Login falhou com status ${loginResponse.status}`);
+                    }
+                    
+                    const loginData = await loginResponse.json();
+                    
+                    if (!loginData?.auth_token) {
+                        throw new Error("Falha ao renovar token - auth_token não recebido");
+                    }
+                    
+                    console.log('Novo token obtido:', loginData.auth_token.substring(0, 20) + '...');
+                    
+                    saveAccount(username, savedAccount.password, loginData.auth_token, loginData.nick || savedAccount.nick);
+
+                    const newHeaders = { ...headers };
+                    if (newHeaders['x-api-key']) {
+                        newHeaders['x-api-key'] = loginData.auth_token;
+                    }
+
+                    response = await makeFetch(url, method, newHeaders, body);
+                    
+                    Atividade('Token Renovado', 'Sessão renovada com sucesso!', 'success');
+                    
+                } catch (renewError) {
+                    console.error('Erro na renovação:', renewError);
+                    throw new Error(`Falha na renovação do token: ${renewError.message}`);
+                }
+            }
+
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+            }
+            
+            return await response.json();
+        }
+
+        function generateTraceId() {
+            return Array.from({length: 32}, () => Math.floor(Math.random() * 16).toString(16)).join('');
+        }
+
+        function generateSpanId() {
+            return Array.from({length: 16}, () => Math.floor(Math.random() * 16).toString(16)).join('');
+        }
+
+        async function getTaskDetails(redacao) {
+            let queryParams;
+            
+            if (redacao.answer_id) {
+                const answerFields = ['id', 'nick', 'status', 'task_id', 'answers', 'duration'];
+                const answerFieldsParams = answerFields.map(field => `answer_fields=${encodeURIComponent(field)}`).join('&');
+                queryParams = `preview_mode=false&answer_id=${redacao.answer_id}&${answerFieldsParams}&token_code=null&room_name=${encodeURIComponent(redacao.room)}`;
+            } else {
+                queryParams = `preview_mode=false&token_code=null&room_name=${encodeURIComponent(redacao.room)}`;
+            }
+            
+            const url = `${config.API_BASE_URL}/tms/task/${redacao.id}/apply?${queryParams}`;
+            const traceId = generateTraceId();
+            const spanId = generateSpanId();
+
+            const headers = {
+                'accept': 'application/json',
+                'content-type': 'application/json',
+                'user-agent': config.USER_AGENT,
+                'x-api-key': redacao.token,
+                'x-api-platform': 'webclient',
+                'x-api-realm': 'edusp'
+            };
+            
+            try {
+                const data = await makeRequest(url, 'GET', headers);
+                Atividade('Apply Sucesso', `Aplicado à tarefa ${redacao.id}`, 'success');
+                return data;
+            } catch (error) {
+                Atividade('Erro no Apply', `Falha ao aplicar à tarefa ${redacao.id}: ${error.message}`, 'error');
+                throw error;
+            }
+        }
+
+        function strip_html(html_string) {
+            if (!html_string) return '';
+            const clean = /<.*?>/g;
+            return html_string.replace(clean, '');
+        }
+
+        function parse_redaction_sections(raw_html_content) {
+            const sections = {
+                'TEXTO I': {content: '', isImage: false},
+                'TEXTO II': {content: '', isImage: false},
+                'TEXTO III': {content: '', isImage: false},
+                'TEXTO IV': {content: '', isImage: false}
+            };
+
+            if (!raw_html_content) return sections;
+
+            const header_pattern = /<strong[^>]*>\s*(TEXTO\s+(I|II|III|IV))\s*<\/strong[^>]*>/gi;
+            const matches = [];
+            let lastIndex = 0;
+            let m;
+
+            while ((m = header_pattern.exec(raw_html_content)) !== null) {
+                const name = `TEXTO ${m[2].toUpperCase()}`;
+                matches.push({ name, start_idx: m.index + m[0].length });
+            }
+
+            if (matches.length === 0) {
+                const is_image = raw_html_content.toLowerCase().includes('<img');
+                const cleaned = is_image ? '[IMAGEM]' : strip_html(raw_html_content).trim();
+                sections['TEXTO I'].content = cleaned;
+                sections['TEXTO I'].isImage = is_image;
+                return sections;
+            }
+
+            matches.push({name: 'END', start_idx: raw_html_content.length});
+
+            for (let i = 0; i < matches.length - 1; i++) {
+                const current = matches[i];
+                const next_ = matches[i + 1];
+                const content_raw = raw_html_content.substring(current.start_idx, next_.start_idx).trim();
+                const is_image = content_raw.toLowerCase().includes('<img');
+                const cleaned = is_image ? '[IMAGEM]' : strip_html(content_raw).trim();
+
+                if (sections.hasOwnProperty(current.name)) {
+                    sections[current.name].content = cleaned;
+                    sections[current.name].isImage = is_image;
+                }
+            }
+
+            return sections;
+        }
+
+        function is_empty_or_image(content) {
+            return !content || content.trim() === '' || content.trim() === '[IMAGEM]';
+        }
+
+        function parseTituloETexto(output) {
+            const tituloMatch = output.match(/TITULO:\s*(.+?)(?=\n\n|TEXTO:|$)/i);
+            const textoMatch = output.match(/TEXTO:\s*(.+)$/s);
+
+            const titulo = tituloMatch ? tituloMatch[1].trim() : 'Título Padrão';
+            const texto = textoMatch ? textoMatch[1].trim() : output.trim();
+
+            return { titulo, texto };
+        }
+
+        async function sendRedacoesToCatalyst(redacoes, isDraft) {
+            const allModals = [loadingModalCriando, loadingModalEnviando];
+            
+            for (const redacao of redacoes) {
+                try {
+                    Atividade('Processando', `Iniciando geração para ${redacao.title}...`);
+                    
+                    const taskDetails = await getTaskDetails(redacao);
+                    
+                    const question = taskDetails.questions[0];
+                    const genre = question.options.genre.statement;
+                    
+                
+                    let minWord = null;
+                    let maxWord = null;
+                    
+                                    
+                    if (question.options.min_word_count !== undefined) {
+                        minWord = question.options.min_word_count;
+                    }
+                    if (question.options.max_word_count !== undefined) {
+                        maxWord = question.options.max_word_count;
+                    }
+                    
+          
+                    if (question.options.genre?.min_word !== undefined) {
+                        minWord = question.options.genre.min_word;
+                    }
+                    if (question.options.genre?.max_word !== undefined) {
+                        maxWord = question.options.genre.max_word;
+                    }
+                    
+                 
+                    if (!minWord && question.options.min_word !== undefined) {
+                        minWord = question.options.min_word;
+                    }
+                    if (!maxWord && question.options.max_word !== undefined) {
+                        maxWord = question.options.max_word;
+                    }
+                    
+     
+                    if (!minWord && question.options.genre_statement) {
+                        const matchMin = question.options.genre_statement.match(/min[íi]mo\s*:\s*(\d+)/i);
+                        if (matchMin) minWord = parseInt(matchMin[1]);
+                    }
+                    
+
+                    console.log(`Limites encontrados para ${redacao.title}:`, {
+                        minWord,
+                        maxWord,
+                        options: question.options
+                    });
+
+                    const enunciadoHtml = question.statement;
+                    const supportHtml = question.options.support_text;
+
+                    const enunciado = strip_html(enunciadoHtml).trim();
+                    const supportSections = parse_redaction_sections(supportHtml);
+
+                    let full_content = `GÊNERO: ${genre}\n`;
+                    
+                    if (minWord && maxWord) {
+                        full_content += `LIMITES DE TAMANHO: Mínimo ${minWord} palavras, máximo ${maxWord} palavras.\n\n`;
+                    } else if (minWord) {
+                        full_content += `LIMITE MÍNIMO: ${minWord} palavras.\n\n`;
+                    } else if (maxWord) {
+                        full_content += `LIMITE MÁXIMO: ${maxWord} palavras.\n\n`;
+                    }
+                    
+                    full_content += `ENUNCIADO: ${enunciado}\n\n`;
+
+                    for (const [key, sec] of Object.entries(supportSections)) {
+                        if (!is_empty_or_image(sec.content)) {
+                            full_content += `${key}: ${sec.content}\n\n`;
+                        }
+                    }
+
+                    showLoadingModal('loadingModalCriando', true);
+
+                    const createPayload = {
+                        genre: genre,
+                        prompt: full_content,
+                        min_chars: minWord || null,                                       
+                        max_chars: maxWord || null  
+                    };
+
+                    let createResult;
+                    try {
+                        createResult = await makeRequest(
+                            `${config.IA_BASE_URL}/generate_essay`,
+                            'POST',
+                            {
+                                'Content-Type': 'application/json',
+                                'User-Agent': config.USER_AGENT
+                            },
+                            createPayload
+                        );
+                    } catch (error) {
+                        throw new Error(`Falha na criação da redação: ${error.message}`);
+                    }
+
+                    if (!createResult.success) {
+                        throw new Error(`Falha no processamento de criação: ${createResult.message}`);
+                    }
+
+                    let tituloGerado, textoCompleto;
+
+                    if (typeof createResult.response === 'string') {
+                        let textoGerado = createResult.response;
+                        ({ titulo: tituloGerado, texto: textoCompleto } = parseTituloETexto(textoGerado));
+                    } else if (typeof createResult.response === 'object') {
+                        tituloGerado = createResult.response.titulo;
+                        textoCompleto = createResult.response.texto;
+                    } else {
+                        throw new Error('Formato de resposta inválido do servidor.');
+                    }
+
+                    tituloGerado = tituloGerado.replace(/\*/g, '').trim();
+                    showLoadingModal('loadingModalCriando', false);
+
+                    const tituloFinal = tituloGerado;
+                    const textoFinal = textoCompleto;
+
+                    showLoadingModal('loadingModalEnviando', true);
+                    
+                    const completePayload = {
+                        question_id: question.id,  
+                        auth_token: redacao.token,
+                        room_for_apply: redacao.room,
+                        task_id: redacao.id,
+                        titulo: tituloFinal,
+                        texto: textoFinal
+                    };
+                    
+                    if (redacao.answer_id) {
+                        completePayload.answer_id = redacao.answer_id;
+                    }
+
+                    let completeResult;
+                    try {
+                        completeResult = await makeRequest(
+                            `${config.RESPONE_URL}/complete`,
+                            'POST',
+                            {
+                                'Content-Type': 'application/json',
+                                'User-Agent': config.USER_AGENT
+                            },
+                            completePayload
+                        );
+                    } catch (error) {
+                        throw new Error(`Falha no envio final: ${error.message}`);
+                    }
+
+                    if (!completeResult.success) {
+                        throw new Error(`Falha no complete: ${completeResult.message}`);
+                    }
+
+                    showLoadingModal('loadingModalEnviando', false);
+                    Atividade('Sucesso', `Redação para ${redacao.title} salva como rascunho.`, 'success');
+                    
+                } catch (error) {
+                    console.error(`Erro ao processar redação ${redacao.id}:`, error);
+                    Atividade('Erro', `Falha ao processar ${redacao.title}: ${error.message}`, 'error');
+                    allModals.forEach(modal => {
+                        if (modal) modal.classList.remove('show');
+                    });
+                }
+            }
+        }
+
+        function log(str) {
+            console.log(`★ ✦ Eclipse Lunar: ${str} ✦ ★`);
+        }
+    </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"version":"2024.11.0","token":"00a024cd585546b9b8ee68128063ad2b","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
